@@ -16,3 +16,7 @@ ENV/
 # OS artifacts
 .DS_Store
 Thumbs.db
+
+# Windows build output
+/build/
+/dist/
