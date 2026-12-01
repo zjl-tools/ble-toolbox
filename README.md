@@ -1,59 +1,61 @@
-# BLE 工具箱
+# BLE Toolbox
 
-用于 Windows 和 Linux 的桌面 BLE 调试工具。左侧的「BLE 设备信息」模块包含「本机适配器」与「周边设备」两个标签页。
+**English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Español](README.es.md)
 
-[查看版本变更](CHANGELOG.md)
+A desktop Bluetooth Low Energy (BLE) diagnostics tool for Windows and Linux. The **BLE Device Information** section (`BLE 设备信息`) has tabs for **Local Adapter** (`本机适配器`) and **Nearby Devices** (`周边设备`).
 
-## Windows 11 直接运行
+[Changelog (Simplified Chinese)](CHANGELOG.md)
 
-在 Windows 11 x64 电脑上下载并双击便携版。单文件已包含 Python、Tk 和 BLE 运行依赖，蓝牙操作使用 Windows 已安装的适配器驱动。[下载 v0.2.0 Windows 11 x64 便携版](https://github.com/zjl-tools/ble-toolbox/releases/download/v0.2.0/BLE-Toolbox-0.2.0-Win11-x64.exe)
+## Run on Windows 11
 
-## 使用方式
+Download the portable executable and double-click it on Windows 11 x64. The single file bundles Python, Tk, and the BLE dependencies. Bluetooth operations use the drivers installed in Windows. [Download the v0.2.0 Windows 11 x64 portable build](https://github.com/zjl-tools/ble-toolbox/releases/download/v0.2.0/BLE-Toolbox-0.2.0-Win11-x64.exe)
 
-1. 打开「本机适配器」。程序启动时自动读取，插拔适配器或切换 Windows 蓝牙状态后可点击「刷新适配器」。下拉列表可查看系统默认、其他可用和已禁用的适配器。
-2. 在「周边设备」中设置 5–30 秒扫描时长。结果按 RSSI 从强到弱排列，支持按名称或地址过滤。选中设备可查看广播名称、发射功率、服务 UUID、厂商和服务数据，以及 Windows 提供的包类型、PHY、可连接标志和原始 AD 字段。
-3. 选中目标设备，点击「连接」，再点击「读取设备信息」。展开控制器、传输、GAP、设备硬件或 GATT 分组查看读数。程序依次读取声明可读的特征并尝试读取描述符，保留十六进制原值和单项错误。GATT 读取阶段的时间预算为 45 秒，重新读取可刷新参数。
-4. 点击「复制信息」将当前详情复制为文本。右键字段可查看和复制完整值，点击「保存日志」可导出 UTF-8 文本。
+## Usage
 
-### 本机读取范围
+1. Open **Local Adapter** (`本机适配器`). The app reads adapter information at startup. Click **Refresh Adapters** (`刷新适配器`) after connecting or removing an adapter or changing the Windows Bluetooth state. The dropdown lists the system default, other available adapters, and disabled adapters.
+2. On **Nearby Devices** (`周边设备`), set a scan duration of 5–30 seconds. The list is sorted from strongest to weakest RSSI and can be filtered by name or address. Select a device to see its advertised name, transmit power, service UUIDs, manufacturer data, and service data. On Windows, the app also shows the packet type, PHY, connectability flag, and raw advertising data (AD) fields.
+3. Select the device, click **Connect** (`连接`), then click **Read Device Information** (`读取设备信息`). Expand the controller, transfer, GAP, hardware, or GATT groups to see the results. The app reads characteristics that advertise read support and attempts to read descriptors, retaining raw hex values and individual errors. The GATT read phase has a 45-second budget. Read again to refresh the values.
+4. Click **Copy Information** (`复制信息`) to copy the current details as text. Right-click a field to view or copy its full value. Click **Save Log** (`保存日志`) to export the log as UTF-8 text.
 
-| 类别 | Windows 11 |
+### Local adapter information
+
+| Category | Windows 11 |
 | --- | --- |
-| 适配器 | 名称、蓝牙地址、无线电状态、默认适配器、设备管理器状态 |
-| 控制器 | HCI 版本与修订、LMP 版本与子版本、Bluetooth SIG 芯片厂商与编号、固件版本、功能位图 |
-| 蓝牙能力 | BR/EDR、LE、Central、Peripheral、2M/Coded PHY、扩展广播、广播硬件卸载、广播容量、Secure Connections |
-| 设备和驱动 | 制造商、驱动提供方与版本、日期、INF、服务、实例 ID、接口 ID、硬件 ID、总线和位置 |
+| Adapter | Name, Bluetooth address, radio state, system default, and Device Manager status |
+| Controller | HCI version and revision, LMP version and subversion, Bluetooth SIG chipset manufacturer and identifier, firmware version, and feature masks |
+| Bluetooth capabilities | BR/EDR, LE, Central and Peripheral roles, 2M and Coded PHY, extended advertising, advertising offload, advertising capacity, and Secure Connections |
+| Device and driver | Manufacturer, driver provider, version, date, INF, service, instance ID, interface ID, hardware IDs, bus, and location |
 
-信息来自 Windows PnP 和 WinRT。字段可用性取决于适配器、驱动和系统，缺失值显示为「未提供」。禁用适配器的控制器版本和能力为 Windows 保留的记录。周边设备扫描由 Windows 选择活动适配器，主机页的下拉框用于查看对应硬件详情。[Microsoft BluetoothAdapter 文档](https://learn.microsoft.com/en-us/uwp/api/windows.devices.bluetooth.bluetoothadapter) · [Microsoft 蓝牙版本说明](https://support.microsoft.com/en-us/windows/hardware/bluetooth/what-bluetooth-version-is-on-a-windows-device)
+Windows PnP and WinRT provide these fields. Availability depends on the adapter, driver, and OS. The app labels missing fields as `未提供` (unavailable). Windows retains controller versions and capabilities for disabled adapters. Windows selects the active adapter for nearby-device scans. Use the Local Adapter dropdown to inspect a particular adapter. [Microsoft BluetoothAdapter documentation](https://learn.microsoft.com/en-us/uwp/api/windows.devices.bluetooth.bluetoothadapter) · [Microsoft Bluetooth version guide](https://support.microsoft.com/en-us/windows/hardware/bluetooth/what-bluetooth-version-is-on-a-windows-device)
 
-### 从机读取范围
+### Peripheral information
 
-| 类别 | 展示内容 |
+| Category | Reported information |
 | --- | --- |
-| 远端控制器 | 蓝牙 Core 对应版本、LL/LMP 版本码、厂商子版本、Bluetooth SIG 芯片厂商以及系统返回的功能位图 |
-| 当前连接 | Windows 上的实际连接间隔、从机延迟、监督超时和双向 PHY，Windows GATT 会话或 BlueZ 上报的 ATT MTU |
-| 传输上限 | 单次读响应、写入、通知、指示与 Prepare Write 的有效数据上限，以及各可无响应写入特征的系统上限 |
-| GAP 0x1800 | 设备名称、外观、地址解析能力、从机首选连接参数及原值 |
-| DIS 0x180A | 设备制造商、型号、序列号、硬件、固件、软件修订、系统 ID、PnP ID |
-| GATT 0x1801 及服务清单 | 数据库哈希、服务器与客户端特性、所有服务与特征的 UUID 和句柄、属性、可读值与描述符。电池和发射功率服务存在时会单独解码 |
+| Remote controller | Bluetooth Core version, LL/LMP version code, vendor subversion, Bluetooth SIG chipset manufacturer, and feature masks from the OS |
+| Active connection | Actual connection interval, peripheral latency, supervision timeout, and transmit and receive PHY on Windows. ATT MTU reported by the Windows GATT session or BlueZ |
+| Transfer limits | Payload limits for a single read response, write, notification, indication, or Prepare Write request, plus the system-reported write-without-response limit for each supporting characteristic |
+| GAP 0x1800 | Device name, appearance, address resolution capability, preferred peripheral connection parameters, and raw values |
+| DIS 0x180A | Device manufacturer, model, serial number, hardware, firmware and software revisions, System ID, and PnP ID |
+| GATT 0x1801 and service inventory | Database hash, server and client features, service and characteristic UUIDs and handles, properties, readable values, and descriptors. The app also decodes the Battery and Tx Power services when present |
 
-Windows 读取远端控制器记录和 WinRT 当前会话参数。Linux 通过 BlueZ 读取远端信息，在具备控制器权限时可额外获取活动连接 RSSI、数据通道和 LE 功能位图。[Windows 远端控制器记录](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/bthioctl/ni-bthioctl-ioctl_bth_get_radio_info) · [Windows 连接参数](https://learn.microsoft.com/en-us/uwp/api/windows.devices.bluetooth.bluetoothleconnectionparameters) · [Windows PHY](https://learn.microsoft.com/en-us/uwp/api/windows.devices.bluetooth.bluetoothledevice.getconnectionphy)
+Windows reads remote controller records and active WinRT session parameters. Linux uses BlueZ and can also read active-link RSSI, data channels, and LE feature masks when it has permission to access the controller. [Windows remote controller records](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/bthioctl/ni-bthioctl-ioctl_bth_get_radio_info) · [Windows connection parameters](https://learn.microsoft.com/en-us/uwp/api/windows.devices.bluetooth.bluetoothleconnectionparameters) · [Windows PHY](https://learn.microsoft.com/en-us/uwp/api/windows.devices.bluetooth.bluetoothledevice.getconnectionphy)
 
-ATT MTU 和有效传输载荷按当前会话显示。典型的 251 字节 ATT MTU 对应 248 字节的单次写入或通知载荷。链路层的 DLE 长度是另一项参数，当前系统接口未上报时界面会标明。厂商协议栈构建号需要设备在厂商数据或特征中公开，软件修订和 PnP 产品版本按各自的含义显示。[Windows GATT MTU 文档](https://learn.microsoft.com/en-us/uwp/api/windows.devices.bluetooth.genericattributeprofile.gattsession.maxpdusize) · [Bluetooth SIG ATT 规范](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core_v7.0/out/en/host/attributeprotocol-att--specification.html) · [Bluetooth SIG DIS 规范](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/DIS_v1.2/out/en/index-en.html)
+The app shows the ATT MTU and effective payload sizes for the current session. An ATT MTU of 251 bytes allows 248 bytes of payload in a single write or notification. The app flags missing Link Layer Data Length Extension (DLE) values. A vendor stack build number requires the device to expose it in manufacturer data or a characteristic. Software revision and PnP product version retain their standard meanings. [Windows GATT MTU documentation](https://learn.microsoft.com/en-us/uwp/api/windows.devices.bluetooth.genericattributeprofile.gattsession.maxpdusize) · [Bluetooth SIG ATT specification](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core_v7.0/out/en/host/attributeprotocol-att--specification.html) · [Bluetooth SIG DIS specification](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/DIS_v1.2/out/en/index-en.html)
 
-## 源码结构
+## Source layout
 
-| 模块 | 职责 |
+| Module | Responsibility |
 | --- | --- |
-| `ble_lmp_tool_gui.py` | Tk 界面、设备详情、日志和后台任务 |
-| `bluetooth_info.py` | 平台入口、详情数据结构与蓝牙编号格式化 |
-| `windows_bluetooth.py`、`windows_peripheral.py` | Windows 本机适配器、周边设备广播和连接诊断 |
-| `linux_bluetooth.py` | BlueZ 本机信息以及远端 HCI 诊断 |
-| `ble_peripheral.py`、`gatt_inspection.py` | 周边设备扫描与连接、传输上限和 GATT 解码 |
+| `ble_lmp_tool_gui.py` | Tk interface, device details, logging, and background tasks |
+| `bluetooth_info.py` | Platform entry points, detail data structures, and Bluetooth identifier formatting |
+| `windows_bluetooth.py`, `windows_peripheral.py` | Windows local adapters, peripheral advertising, and connection diagnostics |
+| `linux_bluetooth.py` | BlueZ local adapter information and remote HCI diagnostics |
+| `ble_peripheral.py`, `gatt_inspection.py` | Peripheral discovery and connection, transfer limits, and GATT decoding |
 
-## 从源码运行
+## Run from source
 
-使用 Python 3.10 或更新版本并确保安装了 `tkinter`。在 Windows PowerShell 中运行以下命令。
+Use Python 3.10 or later with `tkinter` installed. On Windows, run the following commands in PowerShell.
 
 ```powershell
 python -m venv .venv
@@ -61,7 +63,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe ble_lmp_tool_gui.py
 ```
 
-Ubuntu 需要 BlueZ 与 Tk。主机信息通过系统 D-Bus 读取，HCI 版本需要系统授予原始控制器访问权限。
+On Ubuntu, install BlueZ and Tk. The app queries local adapter information over the system D-Bus. Reading HCI versions requires permission to access the raw controller.
 
 ```bash
 sudo apt install bluez python3-tk python3-venv
@@ -70,9 +72,9 @@ python3 -m venv .venv
 .venv/bin/python ble_lmp_tool_gui.py
 ```
 
-## 重新打包 Windows 版
+## Build the Windows portable executable
 
-在 Windows x64 上运行以下 PowerShell 命令。当前发布包使用 Python 3.13 构建。
+Run the following commands in PowerShell on Windows x64. The current release was built with Python 3.13.
 
 ```powershell
 python -m venv .venv
@@ -80,8 +82,8 @@ python -m venv .venv
 .\build_windows.ps1 -Python .\.venv\Scripts\python.exe
 ```
 
-构建脚本将 GUI、图标以及 Windows BLE 依赖打包为 `dist/BLE-Toolbox-0.2.0-Win11-x64.exe`。
+The build script packages the GUI, icon, and Windows BLE dependencies into `dist/BLE-Toolbox-0.2.0-Win11-x64.exe`.
 
-## 许可证
+## License
 
 [MIT](LICENSE)
